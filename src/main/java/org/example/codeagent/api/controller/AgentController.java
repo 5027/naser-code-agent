@@ -1,8 +1,8 @@
-package org.example.codeagent.demos.controller;
+package org.example.codeagent.api.controller;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
-import org.example.codeagent.demos.client.LlmClient;
-import org.example.codeagent.demos.service.AgentLoop;
+import org.example.codeagent.api.client.LlmClient;
+import org.example.codeagent.api.service.MultiAgentOrchestrator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +29,7 @@ public class AgentController {
     public ResponseEntity<String> handleTask(@RequestBody String requirement) throws Exception {
         long start = System.currentTimeMillis();
         log.info("Received task request. requirementLength={}, workDir={}", requirement == null ? 0 : requirement.length(), workDir);
-        AgentLoop loop = new AgentLoop(new LlmClient(model), workDir);
+        MultiAgentOrchestrator loop = new MultiAgentOrchestrator(new LlmClient(model), workDir);
         try {
             loop.run(requirement);
             log.info("Task completed successfully in {} ms", System.currentTimeMillis() - start);

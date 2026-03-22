@@ -1,9 +1,9 @@
-package org.example.codeagent.demos.service;
+package org.example.codeagent.api.service;
 
-import org.example.codeagent.demos.client.LlmClient;
-import org.example.codeagent.demos.models.ExecutionResult;
-import org.example.codeagent.demos.utils.CodeExtractor;
-import org.example.codeagent.demos.utils.Compiler;
+import org.example.codeagent.api.client.LlmClient;
+import org.example.codeagent.api.models.ExecutionResult;
+import org.example.codeagent.api.utils.CodeExtractor;
+import org.example.codeagent.api.utils.Compiler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

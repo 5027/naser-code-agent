@@ -1,4 +1,4 @@
-package org.example.codeagent.demos.config;
+package org.example.codeagent.api.config;
 
 
 import dev.langchain4j.model.chat.ChatLanguageModel;

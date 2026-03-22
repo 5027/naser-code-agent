@@ -1,4 +1,4 @@
-package org.example.codeagent.demos.config;
+package org.example.codeagent.api.config;
 
 public final class AgentPrompts {
     public static final String ARCHITECT_PROMPT = """

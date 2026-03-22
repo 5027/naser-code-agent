@@ -1,6 +1,6 @@
-package org.example.codeagent.demos.utils;
+package org.example.codeagent.api.utils;
 
-import org.example.codeagent.demos.models.ExecutionResult;
+import org.example.codeagent.api.models.ExecutionResult;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;

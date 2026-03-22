@@ -1,4 +1,4 @@
-package org.example.codeagent.demos.models;
+package org.example.codeagent.api.models;
 
 /**
  * 封装执行结果的简单载体

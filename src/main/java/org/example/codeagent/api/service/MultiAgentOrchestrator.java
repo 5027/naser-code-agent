@@ -1,16 +1,18 @@
-package org.example.codeagent.demos.service;
+package org.example.codeagent.api.service;
 
-import org.example.codeagent.demos.client.LlmClient;
-import org.example.codeagent.demos.config.AgentPrompts;
-import org.example.codeagent.demos.models.ExecutionResult;
-import org.example.codeagent.demos.utils.CodeExtractor;
-import org.example.codeagent.demos.utils.Compiler;
+import org.example.codeagent.api.client.LlmClient;
+import org.example.codeagent.api.config.AgentPrompts;
+import org.example.codeagent.api.models.ExecutionResult;
+import org.example.codeagent.api.utils.CodeExtractor;
+import org.example.codeagent.api.utils.Compiler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 public class MultiAgentOrchestrator {
@@ -96,8 +98,48 @@ public class MultiAgentOrchestrator {
             if (parent != null) {
                 Files.createDirectories(parent);
             }
-            Files.writeString(filePath, entry.getValue());
+            String newContent = entry.getValue();
+            String oldContent = Files.exists(filePath) ? Files.readString(filePath) : "";
+            LineDelta delta = calculateLineDelta(oldContent, newContent);
+
+            Files.writeString(filePath, newContent);
+            log.info("Write file {} (add={}, delete={})", relativePath, delta.added(), delta.deleted());
         }
+    }
+
+    private LineDelta calculateLineDelta(String oldContent, String newContent) {
+        List<String> oldLines = toLines(oldContent);
+        List<String> newLines = toLines(newContent);
+        int lcs = lcsLength(oldLines, newLines);
+        int deleted = oldLines.size() - lcs;
+        int added = newLines.size() - lcs;
+        return new LineDelta(added, deleted);
+    }
+
+    private List<String> toLines(String content) {
+        if (content == null || content.isEmpty()) {
+            return List.of();
+        }
+        return Arrays.asList(content.split("\\R"));
+    }
+
+    private int lcsLength(List<String> a, List<String> b) {
+        int n = a.size();
+        int m = b.size();
+        int[][] dp = new int[n + 1][m + 1];
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+                if (a.get(i - 1).equals(b.get(j - 1))) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+        return dp[n][m];
+    }
+
+    private record LineDelta(int added, int deleted) {
     }
 
     private String buildArchitectPrompt(String requirement) {

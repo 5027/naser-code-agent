@@ -1,4 +1,4 @@
-package org.example.codeagent.demos.client;
+package org.example.codeagent.api.client;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import org.slf4j.Logger;

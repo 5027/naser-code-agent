@@ -1,4 +1,4 @@
-package org.example.codeagent.demos.utils;
+package org.example.codeagent.api.utils;
 
 
 import java.util.HashMap;

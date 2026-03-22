@@ -1,0 +1,29 @@
+server:
+  port: 8080 # Agent 服务运行的端口
+
+spring:
+  application:
+    name: code-agent-service
+  main:
+    banner-mode: "off" # 关闭启动图案，让控制台清爽一点
+
+# 自定义 Agent 配置（对应代码中的 @Value 取值）
+agent:
+  # 必填：你的 API Key (建议用环境变量或直接填入)
+  api-key: "sk-6165893e25e341f1b64c235ff5b19570"
+  
+  # API 地址 (DeepSeek 用这个，OpenAI 用 https://api.openai.com/v1)
+  base-url: "https://api.deepseek.com"
+  # Agent 生成代码的存放路径（相对路径或绝对路径）
+  work-dir: "./generated-project"
+  model-name: "deepseek-chat"
+  timeout-seconds: 300
+
+# 日志配置：方便你观察 Agent 的行为
+logging:
+  level:
+    root: INFO
+    org.example.codeagent: DEBUG # 替换成你自己的包名，查看详细日志
+    org.springframework.web: INFO
+    dev.langchain4j: INFO
+    dev.ai4j.openai4j: INFO
